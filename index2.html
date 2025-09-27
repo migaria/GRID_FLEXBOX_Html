@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demo CSS Grid</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #f9fafb;
+      color: #111827;
+      line-height: 1.5;
+    }
+    h2 {
+      margin: 20px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid #3b82f6;
+    }
+
+    /* Ejemplo 1: Grid básico */
+    .grid-basic {
+      display: grid;
+      grid-template-columns: 100px 100px 100px;
+      grid-template-rows: 100px 100px;
+      gap: 10px;
+      margin: 20px;
+    }
+    .grid-basic .item {
+      background: lightblue;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    /* Ejemplo 2: Unidades fr */
+    .grid-fr {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 10px;
+      margin: 20px;
+    }
+    .grid-fr .item {
+      background: #fcd34d;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Ejemplo 3: repeat() */
+    .grid-repeat {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 20px;
+    }
+    .grid-repeat .item {
+      background: #a78bfa;
+      padding: 20px;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* Ejemplo 4: Posicionamiento */
+    .grid-pos {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      grid-template-rows: repeat(3, 100px);
+      gap: 10px;
+      margin: 20px;
+    }
+    .grid-pos .item {
+      background: #60a5fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+    .grid-pos .item:nth-child(1) {
+      grid-column: 1 / 3;
+      grid-row: 1 / 3;
+      background: #f87171;
+    }
+
+    /* Ejemplo 5: Grid Areas */
+    .grid-areas {
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      grid-template-columns: 200px 1fr;
+      grid-template-rows: 60px 1fr 40px;
+      height: 300px;
+      margin: 20px;
+      border: 2px solid #e5e7eb;
+    }
+    .header { grid-area: header; background: lightblue; display:flex; align-items:center; justify-content:center; }
+    .sidebar { grid-area: sidebar; background: lightgreen; display:flex; align-items:center; justify-content:center; }
+    .main { grid-area: main; background: lightyellow; display:flex; align-items:center; justify-content:center; }
+    .footer { grid-area: footer; background: lightcoral; display:flex; align-items:center; justify-content:center; }
+
+    /* Ejemplo 6: Responsive auto-fit + minmax */
+    .grid-responsive {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin: 20px;
+    }
+    .grid-responsive .card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.1);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 style="text-align:center; margin:20px 0;">🎨 Demo CSS Grid</h1>
+
+  <h2>1. Grid básico (3x2 fijo)</h2>
+  <div class="grid-basic">
+    <div class="item">1</div>
+    <div class="item">2</div>
+    <div class="item">3</div>
+    <div class="item">4</div>
+    <div class="item">5</div>
+    <div class="item">6</div>
+  </div>
+
+  <h2>2. Columnas flexibles con fr</h2>
+  <div class="grid-fr">
+    <div class="item">1fr</div>
+    <div class="item">2fr</div>
+    <div class="item">1fr</div>
+  </div>
+
+  <h2>3. Atajo con repeat()</h2>
+  <div class="grid-repeat">
+    <div class="item">A</div>
+    <div class="item">B</div>
+    <div class="item">C</div>
+    <div class="item">D</div>
+  </div>
+
+  <h2>4. Posicionamiento de ítems</h2>
+  <div class="grid-pos">
+    <div class="item">Grande</div>
+    <div class="item">2</div>
+    <div class="item">3</div>
+    <div class="item">4</div>
+    <div class="item">5</div>
+  </div>
+
+  <h2>5. Grid Areas (layout de página)</h2>
+  <div class="grid-areas">
+    <div class="header">Encabezado</div>
+    <div class="sidebar">Menú</div>
+    <div class="main">Contenido</div>
+    <div class="footer">Pie</div>
+  </div>
+
+  <h2>6. Responsive con auto-fit + minmax()</h2>
+  <div class="grid-responsive">
+    <div class="card">Tarjeta 1</div>
+    <div class="card">Tarjeta 2</div>
+    <div class="card">Tarjeta 3</div>
+    <div class="card">Tarjeta 4</div>
+    <div class="card">Tarjeta 5</div>
+  </div>
+
+</body>
+</html>

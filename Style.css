@@ -1,0 +1,15 @@
+.flex-container {
+  display: flex; /* Activa Flexbox */
+  background: #ecf0f1;
+  padding: 10px;
+  gap: 10px; /* separación moderna entre ítems */
+}
+
+.item {
+  background: #3498db;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  flex: 1; /* shorthand: flex-grow:1; flex-shrink:1; flex-basis:0; */
+  min-width: 80px; /* evita que se reduzcan a 0 en pantallas muy pequeñas */
+}
